@@ -1,9 +1,10 @@
+import type { DownloadFormat } from "../api/session";
 import type { HistoryVersionEntry } from "../api/types";
 import { DownloadButton } from "./DownloadButton";
 
 interface VersionHistoryProps {
   versions: HistoryVersionEntry[];
-  onDownload: (version?: number) => Promise<void>;
+  onDownload: (version: number | undefined, format: DownloadFormat) => Promise<void>;
 }
 
 export function VersionHistory({ versions, onDownload }: VersionHistoryProps) {
@@ -24,7 +25,7 @@ export function VersionHistory({ versions, onDownload }: VersionHistoryProps) {
                 </span>
               )}
             </div>
-            <DownloadButton onDownload={onDownload} version={v.version} label="Download" />
+            <DownloadButton onDownload={onDownload} version={v.version} label="" />
           </div>
         ))}
       </div>

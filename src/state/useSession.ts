@@ -136,21 +136,24 @@ export function useSession() {
     }
   }, []);
 
-  const downloadVersion = useCallback(async (sessionId: string, version?: number) => {
-    try {
-      const blob = await api.downloadVersion(sessionId, version);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `resume_v${version ?? "latest"}.docx`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      dispatch({ type: "SET_ERROR", message: extractErrorMessage(err) });
-    }
-  }, []);
+  const downloadVersion = useCallback(
+    async (sessionId: string, version: number | undefined, format: api.DownloadFormat) => {
+      try {
+        const blob = await api.downloadVersion(sessionId, version, format);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `resume_v${version ?? "latest"}.${format}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        dispatch({ type: "SET_ERROR", message: extractErrorMessage(err) });
+      }
+    },
+    []
+  );
 
   const startOver = useCallback(async () => {
     dispatch({ type: "START_OVER" });

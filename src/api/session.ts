@@ -82,10 +82,17 @@ export async function fetchHistory(sessionId: string): Promise<HistoryResponse> 
   return res.data;
 }
 
-export async function downloadVersion(sessionId: string, version?: number): Promise<Blob> {
-  const versionParam = version !== undefined ? { version } : {};
+export type DownloadFormat = "docx" | "pdf";
+
+export async function downloadVersion(
+  sessionId: string,
+  version: number | undefined,
+  format: DownloadFormat
+): Promise<Blob> {
+  const params: Record<string, string | number> = { format };
+  if (version !== undefined) params.version = version;
   const res = await apiClient.get(`/api/session/${sessionId}/download`, {
-    params: versionParam,
+    params,
     responseType: "blob",
   });
   return res.data;

@@ -93,7 +93,10 @@ function App() {
                 {state.resumeBlocks.length} blocks
               </p>
             </div>
-            <DownloadButton onDownload={(v) => downloadVersion(state.sessionId!, v)} version={state.currentVersion} />
+            <DownloadButton
+              onDownload={(v, format) => downloadVersion(state.sessionId!, v, format)}
+              version={state.currentVersion}
+            />
           </div>
 
           <FormatIssuesList flags={state.formatFlags} />
@@ -156,7 +159,10 @@ function App() {
             </button>
           )}
 
-          <VersionHistory versions={state.history} onDownload={(v) => downloadVersion(state.sessionId!, v)} />
+          <VersionHistory
+            versions={state.history}
+            onDownload={(v, format) => downloadVersion(state.sessionId!, v, format)}
+          />
         </div>
       )}
     </div>
