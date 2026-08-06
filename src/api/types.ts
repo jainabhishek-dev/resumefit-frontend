@@ -78,6 +78,7 @@ export interface ScoreResponse {
 export interface AnswerResponse {
   question: ClarifyingQuestion;
   unlocked_edits: ProposedEdit[];
+  follow_up_questions: ClarifyingQuestion[];
 }
 
 export interface EditsDecideResponse {

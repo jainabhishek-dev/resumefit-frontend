@@ -74,19 +74,23 @@ export function sessionReducer(state: SessionData, action: Action): SessionData 
       };
 
     case "SCORE_SUCCESS":
+      // The backend only returns questions/edits newly created by *this*
+      // score call — append rather than replace, so a rescore before
+      // resolving everything from a prior score doesn't silently hide
+      // still-pending items.
       return {
         ...state,
         phase: action.data.score.passed ? "done" : "scored",
         score: action.data.score,
-        questions: action.data.questions,
-        edits: action.data.edits,
+        questions: [...state.questions, ...action.data.questions],
+        edits: [...state.edits, ...action.data.edits],
         error: null,
       };
 
     case "ANSWER_SUCCESS": {
-      const questions = state.questions.map((q) =>
-        q.id === action.data.question.id ? action.data.question : q
-      );
+      const questions = state.questions
+        .map((q) => (q.id === action.data.question.id ? action.data.question : q))
+        .concat(action.data.follow_up_questions);
       const unlockedIds = new Set(action.data.unlocked_edits.map((e) => e.id));
       const edits = state.edits.map((e) =>
         unlockedIds.has(e.id) ? action.data.unlocked_edits.find((u) => u.id === e.id)! : e
